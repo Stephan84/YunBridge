@@ -1,0 +1,5 @@
+config bridge 'config'
+	# ask for the password of the web interface at /arduino, /data and /mailbox
+	option secure_rest_api 'true'
+	# seconds to wait for an answer of the sketch
+	option socket_timeout '5'

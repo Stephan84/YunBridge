@@ -15,12 +15,17 @@ define Package/yunbridge
   CATEGORY:=Utilities
   TITLE:=Arduino Yun bridge
   URL:=https://github.com/Stephan84/YunBridge
-  DEPENDS:=+python3-light +python3-openssl +ca-certificates +coreutils-stty
+  DEPENDS:=+python3-light +python3-openssl +ca-certificates +coreutils-stty \
+	+uhttpd +uhttpd-mod-ucode +ucode-mod-socket +ucode-mod-ubus +ucode-mod-uci
   PKGARCH:=all
 endef
 
 define Package/yunbridge/description
   Lets Linux and the sketch on an Arduino Yun talk to each other.
+endef
+
+define Package/yunbridge/conffiles
+/etc/config/yunbridge
 endef
 
 define Build/Prepare
@@ -34,8 +39,7 @@ endef
 define Package/yunbridge/install
 	$(INSTALL_DIR) $(1)/usr/lib/yunbridge
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/*.py $(1)/usr/lib/yunbridge/
-	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) ./files/* $(1)/usr/bin/
+	$(CP) ./files/* $(1)/
 endef
 
 $(eval $(call BuildPackage,yunbridge))

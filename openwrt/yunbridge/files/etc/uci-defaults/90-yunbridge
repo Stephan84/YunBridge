@@ -1,0 +1,13 @@
+#!/bin/sh
+
+for path in arduino data mailbox; do
+	handler="/$path=/usr/lib/yunbridge/rest.uc"
+	uci -q del_list uhttpd.main.ucode_prefix="$handler"
+	uci add_list uhttpd.main.ucode_prefix="$handler"
+done
+uci commit uhttpd
+
+# reload is not enough, it would keep the old rest.uc after an update
+/etc/init.d/uhttpd restart
+
+exit 0
