@@ -5,10 +5,13 @@
 ##    records every answer. It runs on Python 2.7 and on Python 3, so the
 ##    original bridge can be recorded and compared with a changed one:
 ##
-##      conformance.py record FILE [-- command to start the bridge]
-##      conformance.py check  FILE [-- command to start the bridge]
+##      conformance.py record FILE     [scenario...] [-- command]
+##      conformance.py check  FILE...  [scenario...] [-- command]
 ##
-##    tests/original.json was recorded from YunBridge 1.6.1 on an Arduino Yun.
+##    The command starts the bridge, the default is the one in this repository.
+##
+##    original.json  recorded from YunBridge 1.6.1 on an Arduino Yun
+##    fixed.json     the cases where the original crashed
 
 from __future__ import print_function
 import json, os, select, shutil, socket, struct, subprocess, sys, tempfile, time
@@ -198,8 +201,6 @@ def read_json(s):
 
 # Differences to the original that come with Python 3
 KNOWN = {
-  # Text escaped as \uXXXX made the original crash or close the connection
-  'crash_escaped_unicode': None,
   # The position in a file opened for appending starts at its end, not at 0
   'files': 'tell appending',
 }
@@ -567,6 +568,22 @@ def crash_escaped_unicode(s, tmp):
   c.close()
 
 @scenario
+def crash_mailbox_object(s, tmp):
+  c = tcp(MAILBOX)
+  c.sendall(b'{"command":"raw","data":[1,{"a":null}]}{"command":"raw","data":null}')
+  s.until('available', b'n', b'\x00\x00')
+  s.cmd('read', b'm')
+  s.cmd('read null', b'm')
+  s.cmd('works afterwards', b'Dk\xfev')
+  c.close()
+
+@scenario
+def crash_ssl_failed(s, tmp):
+  # Nobody listens on this port
+  s.cmd('connect', b'Z' + port16(1) + b'127.0.0.1')
+  s.cmd('works afterwards', b'Dk\xfev')
+
+@scenario
 def crash_console_reset(s, tmp):
   c = tcp(CONSOLE)
   s.until('connected', b'a', b'\x00')
@@ -607,14 +624,18 @@ def main():
     i = args.index('--')
     args, BRIDGE = args[:i], args[i + 1:]
   args = [a for a in args if a != '-v']
-  mode, name, only = args[0], args[1], args[2:]
+  mode = args[0]
+  names = [a for a in args[1:] if a.endswith('.json')]
+  only = [a for a in args[1:] if a not in names]
   results = run(only)
   if mode == 'record':
-    with open(name, 'w') as f:
+    with open(names[0], 'w') as f:
       f.write(json.dumps(results, indent=1, sort_keys=True, separators=(',', ': ')) + '\n')
     return 0
-  with open(name) as f:
-    expected = json.load(f)
+  expected = {}
+  for name in names:
+    with open(name) as f:
+      expected.update(json.load(f))
   steps = failed = known = 0
   for scene in sorted(results):
     want, got = expected.get(scene, []), results[scene]
@@ -624,7 +645,7 @@ def main():
       g = got[i] if i < len(got) else None
       if w == g:
         continue
-      if scene in KNOWN and KNOWN[scene] in (None, w and w[0]):
+      if w and w[0] == KNOWN.get(scene):
         known += 1
       else:
         failed += 1

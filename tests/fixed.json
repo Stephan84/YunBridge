@@ -1,0 +1,202 @@
+{
+ "crash_console_reset": [
+  [
+   "connected",
+   "\u0001"
+  ],
+  [
+   "connected afterwards",
+   "\u0000"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_empty_packet": [
+  [
+   "",
+   ""
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_escaped_unicode": [
+  [
+   "stored",
+   "{\"key\": \"u\", \"response\": \"put\", \"value\": \"\\u00c3\\u00a4\\u00e2\\u0082\\u00ac\"}"
+  ],
+  [
+   "get",
+   "\u00c3\u00a4\u00e2\u0082\u00ac"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_file_bad_mode": [
+  [
+   "Fz/tmp/x",
+   "\u0016\u0000"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_file_read_closed": [
+  [
+   "G\t\u0005",
+   "\u00ff"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_file_seek_closed": [
+  [
+   "s\t\u0000\u0000\u0000\u0000",
+   "\u00ff"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_file_write_closed": [
+  [
+   "g\tx",
+   "\u00ff"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_mailbox_object": [
+  [
+   "available",
+   "\u0000\u000e"
+  ],
+  [
+   "read",
+   "[1,{\"a\":null}]"
+  ],
+  [
+   "read null",
+   "null"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_number_in_datastore": [
+  [
+   "stored",
+   "{\"key\": \"n\", \"response\": \"put\", \"value\": 5}"
+  ],
+  [
+   "get",
+   "5"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_read_from_write_only_file": [
+  [
+   "open",
+   "\u0000\u0000"
+  ],
+  [
+   "read",
+   "\u00ff"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_short_packet": [
+  [
+   "r",
+   ""
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_ssl_failed": [
+  [
+   "connect",
+   ""
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_udp_close": [
+  [
+   "ec\u00da127.0.0.1",
+   "\u0000\u0000"
+  ],
+  [
+   "q\u0000",
+   ""
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_unknown_command": [
+  [
+   "?",
+   ""
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_write_to_ended_process": [
+  [
+   "run",
+   "\u0000\u0000"
+  ],
+  [
+   "wait",
+   "\u0000\u0000"
+  ],
+  [
+   "write",
+   ""
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ],
+ "crash_write_to_read_only_file": [
+  [
+   "open",
+   "\u0000\u0000"
+  ],
+  [
+   "write",
+   "\u00ff"
+  ],
+  [
+   "works afterwards",
+   "\u0001"
+  ]
+ ]
+}

@@ -56,18 +56,16 @@ sensor:
 - Uploading sketches over the network. Use USB.
 - `HttpClient` needs `apk add curl`.
 
-The bridge still crashes where the original does, for example when a sketch
-closes a UDP connection or an SSL connection fails.
-
 Tested on one Yún over Ethernet. Wi-Fi is not tested yet.
 
 ## Development
 
 `tests/original.json` contains the answers of the original bridge, recorded on a
-Yún. The test compares the port with them:
+Yún. `tests/fixed.json` contains the cases where the original crashed. The test
+compares the port with both:
 
 ```sh
-python3 tests/conformance.py check tests/original.json
+python3 tests/conformance.py check tests/original.json tests/fixed.json
 ```
 
 Build the package with the OpenWrt SDK for `ath79/generic`:
