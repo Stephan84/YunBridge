@@ -57,21 +57,22 @@ class TCPClient:
     
 class TCPJSONSender(TCPClient):
   def send(self, obj):
-    data = streamingjson.write(obj)
+    data = utils.encode(streamingjson.write(obj))
     TCPClient.send(self, data)
     
 class TCPJSONClient(TCPJSONSender):
   def __init__(self, address, port):
     TCPClient.__init__(self, address, port)
-    self.recvbuff = ''
+    self.recvbuff = b''
 
   def recv(self):
     self.recvbuff = TCPClient.recv(self)
     # try to stream-decode received data
     try:
       if len(self.recvbuff) > 0:
-        res, i = streamingjson.read(self.recvbuff)
-        self.recvbuff = self.recvbuff[i:].lstrip()
+        text = utils.decode(self.recvbuff)
+        res, i = streamingjson.read(text)
+        self.recvbuff = utils.encode(text[i:]).lstrip()
         return res
     except:
       # incomplete data...
@@ -122,7 +123,7 @@ class TCPServer:
   def socket_receive(self, client):
     try:
       chunk = client.recv(4096)
-      if chunk == '':
+      if chunk == b'':
         self.close(client)
         return
       chunk = self.clients_recvbuffer[client] + chunk
@@ -132,7 +133,7 @@ class TCPServer:
 
   def recv(self, data):
     # Default server consumes all data
-    return ''
+    return b''
 
   def send(self, data):
     # send chunk to all clients
@@ -143,8 +144,8 @@ class TCPServer:
     (client, address) = self.server.accept()
     self.sockets.append(client)
     self.clients.append(client)
-    self.clients_sendbuffer[client] = ''
-    self.clients_recvbuffer[client] = ''
+    self.clients_sendbuffer[client] = b''
+    self.clients_recvbuffer[client] = b''
 
   def close(self, sock):
     sock.close()
@@ -162,9 +163,10 @@ class TCPJSONServer(TCPServer):
     # try to stream-decode received data
     try:
       while len(data) > 0:
-        res, i = streamingjson.read(data)
+        text = utils.decode(data)
+        res, i = streamingjson.read(text)
         self.recv_queue.append(res)
-        data = data[i:].lstrip()
+        data = utils.encode(text[i:]).lstrip()
     except:
       # incomplete data...
       pass
@@ -180,7 +182,7 @@ class TCPJSONServer(TCPServer):
       return None
 
   def write(self, obj):
-    data = streamingjson.write(obj)
+    data = utils.encode(streamingjson.write(obj))
     self.send(data)
 
 # Test
@@ -190,5 +192,5 @@ if __name__ == '__main__':
     bus.run()
     data = bus.read()
     if not data is None:
-      print data
+      print(data)
 

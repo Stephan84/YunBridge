@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/python3
 
 ##    This file is part of YunBridge.
 ##
@@ -49,17 +49,17 @@ class CommandProcessor:
       runner.run()
       
   def process(self, data):
-    if data == 'XXXXX':
-      print 'Goodbye...'
+    if data == b'XXXXX':
+      print('Goodbye...')
       self.finished = True
-      return ''
+      return b''
       
-    if data[0:2] == 'XX':
+    if data[0:2] == b'XX':
       for cmd in self.commands:
         if 'reset' in dir(cmd):
           cmd.reset()
 
-    cmd = self.commands[data[0]]
+    cmd = self.commands[data[0:1]]
     return cmd.run(data[1:])
 
 cp = CommandProcessor()

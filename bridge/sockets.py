@@ -33,8 +33,8 @@ import utils, socket, ssl
 
 class SocketClient:
   def __init__(self):
-    self.txbuff = ''
-    self.rxbuff = ''
+    self.txbuff = b''
+    self.rxbuff = b''
     self.connecting = False
     self.connected = False
     self.isSSL = False
@@ -51,6 +51,8 @@ class SocketClient:
   def connectSSL(self, address, port):
     self.sock = socket.socket(AF_INET, SOCK_STREAM)
     self.conn = self.context.wrap_socket(self.sock, server_hostname=address)
+    # wrap_socket() detaches the original socket
+    self.sock = self.conn
     self.conn.connect((address, port))
     self.isSSL = True
     self.connecting = True
@@ -61,7 +63,7 @@ class SocketClient:
     self.isSSL = False
     try:
       self.sock.connect((address, port))
-    except socket.error, e:
+    except socket.error as e:
       pass
     self.connecting = True
 
@@ -92,13 +94,19 @@ class SocketClient:
       if len(self.rxbuff)<1024:
         try:
           if self.isSSL:
+            # TLS 1.3 also sends packets without data, do not wait for more
+            self.conn.setblocking(0)
             chunk = self.conn.recv(1024)
+            self.conn.setblocking(1)
           else:
             chunk = self.sock.recv(1024)
+        except ssl.SSLWantReadError:
+          self.conn.setblocking(1)
+          return
         except:
           self.close()
           return
-        if chunk == '':
+        if chunk == b'':
           self.close()
           return
         self.rxbuff += chunk
@@ -107,20 +115,21 @@ class SocketClient:
     if len(wr) > 0:
       if len(self.txbuff) > 0:
         if self.isSSL:
-          sent = self.conn.sendall(self.txbuff)
+          self.conn.sendall(self.txbuff)
+          sent = len(self.txbuff)
         else:
           sent = self.sock.send(self.txbuff)
         self.txbuff = self.txbuff[sent:]
 
   def recv(self, maxlen):
     if len(self.rxbuff) == 0:
-      return ''
+      return b''
     if len(self.rxbuff) > maxlen:
       res = self.rxbuff[:maxlen]
       self.rxbuff = self.rxbuff[maxlen:]
     else:
       res = self.rxbuff
-      self.rxbuff = ''
+      self.rxbuff = b''
     return res
 
   def send(self, data):
@@ -237,92 +246,92 @@ server = SocketServer()
 
 class LISTEN_Command:
   def run(self, data):
-    port = (ord(data[0]) << 8) + ord(data[1])
+    port = (data[0] << 8) + data[1]
     if server.listen(data[2:], port):
-      return '\x01'
+      return b'\x01'
     else:
-      return '\x00'
+      return b'\x00'
 
 class CONNECT_Command:
   def run(self, data):
-    port = (ord(data[0]) << 8) + ord(data[1])
+    port = (data[0] << 8) + data[1]
     c = server.connect(data[2:], port)
     if c is None:
-      return ''
+      return b''
     else:
-      return chr(c)
+      return bytes([c])
 
 class CONNECTSSL_Command:
   def run(self, data):
-    port = (ord(data[0]) << 8) + ord(data[1])
+    port = (data[0] << 8) + data[1]
     c = server.connectSSL(data[2:], port)
     if c is None:
-      return ''
+      return b''
     else:
-      return chr(c)
+      return bytes([c])
 
 class ACCEPT_Command:
   def run(self, data):
     c = server.accept()
     if c is None:
-      return ''
+      return b''
     else:
-      return chr(c)
+      return bytes([c])
 
 class WRITE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     server.send(id, data[1:])
-    return ''
+    return b''
 
 class WRITE_TO_ALL_Command:
   def run(self, data):
     server.send_to_all(data)
-    return ''
+    return b''
 
 class READ_Command:
   def run(self, data):
-    id = ord(data[0])
-    len = ord(data[1])
+    id = data[0]
+    len = data[1]
     res = server.recv(id, len)
     if res is None:
-      return ''
+      return b''
     else:
       return res
     
 class CONNECTED_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     if server.is_connected(id):
-      return '\x01'
+      return b'\x01'
     else:
-      return '\x00'
+      return b'\x00'
       
 class CONNECTING_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     if server.is_connecting(id):
-      return '\x01'
+      return b'\x01'
     else:
-      return '\x00'
+      return b'\x00'
 
 class CLOSE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     server.close(id)
-    return ''
+    return b''
 
 def init(command_processor):
-  command_processor.register('N', LISTEN_Command())
-  command_processor.register('k', ACCEPT_Command())
-  command_processor.register('K', READ_Command())
-  command_processor.register('l', WRITE_Command())
-  command_processor.register('L', CONNECTED_Command())
-  command_processor.register('j', CLOSE_Command())
-  command_processor.register('c', CONNECTING_Command())
-  command_processor.register('C', CONNECT_Command())
-  command_processor.register('Z', CONNECTSSL_Command())
-  command_processor.register('b', WRITE_TO_ALL_Command())
+  command_processor.register(b'N', LISTEN_Command())
+  command_processor.register(b'k', ACCEPT_Command())
+  command_processor.register(b'K', READ_Command())
+  command_processor.register(b'l', WRITE_Command())
+  command_processor.register(b'L', CONNECTED_Command())
+  command_processor.register(b'j', CLOSE_Command())
+  command_processor.register(b'c', CONNECTING_Command())
+  command_processor.register(b'C', CONNECT_Command())
+  command_processor.register(b'Z', CONNECTSSL_Command())
+  command_processor.register(b'b', WRITE_TO_ALL_Command())
   command_processor.register_runner(server)
   
 def test():
@@ -337,8 +346,8 @@ def test():
       server.run()
       sleep(3)
       server.run()
-      print server.is_connected(0)
-      print server.is_connected(1)
+      print(server.is_connected(0))
+      print(server.is_connected(1))
       sleep(3)
       server.close(0)
       server.close(1)
@@ -349,10 +358,10 @@ def test_client():
   while server.is_connecting(i):
     server.run()
   if not server.is_connected(i):
-    print "error"
+    print("error")
     return
-  print "connected"
-  server.send(i, "test")
+  print("connected")
+  server.send(i, b"test")
   server.run()
   server.close(i)
   server.run()

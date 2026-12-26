@@ -48,7 +48,7 @@ class UDPSocket:
     try:
       self.sock.bind((address, port))
       self.opened = True
-    except socket.error, e:
+    except socket.error as e:
       pass
 
   def run(self):
@@ -73,7 +73,7 @@ class UDPSocket:
       if len(self.txbuff) > 0:
         try:
           self.sock.sendto(self.txbuff.pop(0), self.txmeta.pop(0))
-        except socket.error, e:
+        except socket.error as e:
           pass
 
   def recv_next(self):
@@ -98,7 +98,7 @@ class UDPSocket:
       self.curr_rxbuff = self.curr_rxbuff[maxlen:]
     else:
       res = self.curr_rxbuff
-      self.curr_rxbuff = ''
+      self.curr_rxbuff = b''
     return res
 
   def available(self):
@@ -107,7 +107,7 @@ class UDPSocket:
     return len(self.curr_rxbuff)
 
   def send_start(self, address, port):
-    self.curr_txbuff = ''
+    self.curr_txbuff = b''
     self.curr_txmeta = (address, port)
     return True
 
@@ -173,133 +173,133 @@ udp_sockets = UDPSocketsManager()
 
 class CREATE_Command:
   def run(self, data):
-    port = (ord(data[0]) << 8) + ord(data[1])
+    port = (data[0] << 8) + data[1]
     id = udp_sockets.create(data[2:], port)
     if id is None:
-      return chr(1) + chr(0)
+      return bytes([1, 0])
     else:
-      return chr(0) + chr(id)
+      return bytes([0, id])
 
 class CLOSE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     udp_sockets.close(id)
-    return ''
+    return b''
 
 class WRITE_BEGIN_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     sock = udp_sockets.get(id)
     if sock is None:
-      return chr(0)
-    port = (ord(data[1]) << 8) + ord(data[2])
+      return bytes([0])
+    port = (data[1] << 8) + data[2]
     sock.set_broadcast(False)
     if sock.send_start(data[3:], port) is None:
-      return chr(0)
+      return bytes([0])
     else:
-      return chr(1)
+      return bytes([1])
 
 class WRITE_BEGIN_BROADCAST_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     sock = udp_sockets.get(id)
     if sock is None:
-      return chr(0)
-    port = (ord(data[1]) << 8) + ord(data[2])
+      return bytes([0])
+    port = (data[1] << 8) + data[2]
     sock.set_broadcast(True)
     if sock.send_start('<broadcast>', port) is None:
-      return chr(0)
+      return bytes([0])
     else:
-      return chr(1)
+      return bytes([1])
 
 class WRITE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     sock = udp_sockets.get(id)
     if sock is None:
-      return chr(0)
+      return bytes([0])
     if sock.send(data[1:]) is None:
-      return chr(0)
+      return bytes([0])
     else:
-      return chr(1)
+      return bytes([1])
 
 class WRITE_END_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     sock = udp_sockets.get(id)
     if sock is None:
-      return chr(0)
+      return bytes([0])
     if sock.send_end() is None:
-      return chr(0)
+      return bytes([0])
     else:
-      return chr(1)
+      return bytes([1])
 
 class CLOSE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     server.close(id)
-    return ''
+    return b''
 
 class RECV_BEGIN_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     sock = udp_sockets.get(id)
     if sock is None:
-      return chr(0) + chr(0) + chr(0)
+      return bytes([0, 0, 0])
     l = sock.recv_next()
     if l is None:
-      return chr(0) + chr(0) + chr(0)
+      return bytes([0, 0, 0])
     else:
-      return chr(1) + chr((l >> 8) & 0xFF) + chr(l & 0xFF)
+      return bytes([1, (l >> 8) & 0xFF, l & 0xFF])
 
 class RECV_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     sock = udp_sockets.get(id)
     if sock is None:
-      return chr(0)
-    maxlen = ord(data[1])
+      return bytes([0])
+    maxlen = data[1]
     res = sock.recv(maxlen)
     if res is None:
-      return ''
+      return b''
     else:
       return res
 
 class AVAILABLE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     sock = udp_sockets.get(id)
     if sock is None:
-      return chr(0)
+      return bytes([0])
     l = sock.available()
     if l is None:
-      return chr(0) + chr(0) + chr(0)
+      return bytes([0, 0, 0])
     else:
-      return chr(1) + chr((l >> 8) & 0xFF) + chr(l & 0xFF)
+      return bytes([1, (l >> 8) & 0xFF, l & 0xFF])
 
 class REMOTE_IP_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     sock = udp_sockets.get(id)
     if sock is None:
-      return ''
+      return b''
     addr, port = sock.recv_address()
     if addr is None:
-      return chr(0)
-    addr = map(chr, map(int, addr.split('.')))
-    return chr(1) + addr[0] + addr[1] + addr[2] + addr[3] + chr((port >> 8) & 0xff) + chr(port & 0xFF)
+      return bytes([0])
+    addr = bytes(map(int, addr.split('.')))
+    return bytes([1]) + addr + bytes([(port >> 8) & 0xff, port & 0xFF])
 
 def init(command_processor):
-  command_processor.register('e', CREATE_Command())
-  command_processor.register('v', WRITE_BEGIN_BROADCAST_Command())
-  command_processor.register('E', WRITE_BEGIN_Command())
-  command_processor.register('h', WRITE_Command())
-  command_processor.register('H', WRITE_END_Command())
-  command_processor.register('q', CLOSE_Command())
-  command_processor.register('Q', RECV_BEGIN_Command())
-  command_processor.register('u', RECV_Command())
-  command_processor.register('U', AVAILABLE_Command())
-  command_processor.register('T', REMOTE_IP_Command())
+  command_processor.register(b'e', CREATE_Command())
+  command_processor.register(b'v', WRITE_BEGIN_BROADCAST_Command())
+  command_processor.register(b'E', WRITE_BEGIN_Command())
+  command_processor.register(b'h', WRITE_Command())
+  command_processor.register(b'H', WRITE_END_Command())
+  command_processor.register(b'q', CLOSE_Command())
+  command_processor.register(b'Q', RECV_BEGIN_Command())
+  command_processor.register(b'u', RECV_Command())
+  command_processor.register(b'U', AVAILABLE_Command())
+  command_processor.register(b'T', REMOTE_IP_Command())
   command_processor.register_runner(udp_sockets)
 
 def test():
@@ -308,7 +308,7 @@ def test():
   udp = UDPSocket('', 5555)
   udp.set_broadcast(True)
   udp.send_start('<broadcast>', 5555)
-  udp.send('hi')
+  udp.send(b'hi')
   udp.send_end()
   udp.set_broadcast(False)
   while True:
@@ -317,7 +317,7 @@ def test():
     r = udp.recv_next()
     if r != None:
       addr, port = udp.recv_address()
-      print "RECEIVED " + str(r) + " " + addr + ":" + str(port)
+      print("RECEIVED " + str(r) + " " + addr + ":" + str(port))
       data = udp.recv(4)
       data += udp.recv(1024)
       udp.send_start(addr, port)

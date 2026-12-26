@@ -28,6 +28,7 @@
 from tcp import TCPJSONServer
 from collections import deque
 import streamingjson
+import utils
 
 json_server = TCPJSONServer('127.0.0.1', 5700)
 
@@ -54,7 +55,7 @@ class Mailbox:
       return
 
     if command == 'get':
-      if msg.has_key('key'):
+      if 'key' in msg:
         k = msg['key']
         v = self.data_store_get(k)
         json_server.write({ 'response' : 'get', 'key' : k, 'value' : v })
@@ -109,58 +110,59 @@ mailbox = Mailbox()
 
 class SEND_Command:
   def run(self, data):
-    mailbox.send(data)
-    return ''
+    mailbox.send(utils.decode(data))
+    return b''
 
 class SEND_JSON_Command:
   def run(self, data):
     try:
-      obj, i = streamingjson.read(data)
+      obj, i = streamingjson.read(utils.decode(data))
       mailbox.send(obj)
     except:
-      mailbox.send(data)
-    return ''
+      mailbox.send(utils.decode(data))
+    return b''
 
 class RECV_Command:
   def run(self, data):
     msg = mailbox.recv()
     if msg is None:
-      return ''
+      return b''
     else:
-      return msg
+      return utils.encode(msg)
 
 class AVAILABLE_Command:
   def run(self, data):
     msg = mailbox.peek()
     if msg is None:
-      return '\x00\x00'
+      return b'\x00\x00'
     else:
+      msg = utils.encode(msg)
       l = (len(msg) >> 8) & 0xFF
       h = len(msg) & 0xff
-      return chr(l) + chr(h)
+      return bytes([l, h])
 
 class DATASTORE_GET_Command:
   def run(self, data):
-    res = mailbox.data_store_get(data)
+    res = mailbox.data_store_get(utils.decode(data))
     if res is None:
-      return ''
+      return b''
     else:
-      return res
+      return utils.encode(res)
     
 class DATASTORE_PUT_Command:
   def run(self, data):
-    v = data.split('\xFE')
+    v = data.split(b'\xFE')
     if len(v)!=2:
-      return '\x00'
-    mailbox.data_store_put(v[0], v[1])
-    return '\x01'
+      return b'\x00'
+    mailbox.data_store_put(utils.decode(v[0]), utils.decode(v[1]))
+    return b'\x01'
     
 def init(command_processor):
-  command_processor.register('M', SEND_Command())
-  command_processor.register('J', SEND_JSON_Command())
-  command_processor.register('m', RECV_Command())
-  command_processor.register('n', AVAILABLE_Command())
-  command_processor.register('D', DATASTORE_PUT_Command())
-  command_processor.register('d', DATASTORE_GET_Command())
+  command_processor.register(b'M', SEND_Command())
+  command_processor.register(b'J', SEND_JSON_Command())
+  command_processor.register(b'm', RECV_Command())
+  command_processor.register(b'n', AVAILABLE_Command())
+  command_processor.register(b'D', DATASTORE_PUT_Command())
+  command_processor.register(b'd', DATASTORE_GET_Command())
   command_processor.register_runner(mailbox)
 

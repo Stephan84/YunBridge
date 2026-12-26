@@ -36,3 +36,11 @@ def try_bind(socket, address, port, timeout=30):
             time.sleep(1)
             # try one last time, just to throw up an exception...
     return socket.bind((address, port))
+
+# JSON is text, but the sketch may store any bytes. Bytes that are not valid
+# UTF-8 are kept as they are, so that nothing gets lost on the way.
+def decode(data):
+    return data.decode('utf-8', 'surrogateescape')
+
+def encode(text):
+    return text.encode('utf-8', 'surrogateescape')

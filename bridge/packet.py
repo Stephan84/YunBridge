@@ -59,14 +59,14 @@ class CRC:
   def write(self, data):
     while len(data) > 0:
       if not self.file is None:
-        self.file.write(data[0])
-      self.result = self.crc_update(self.result, ord(data[0]))
+        self.file.write(data[0:1])
+      self.result = self.crc_update(self.result, data[0])
       data = data[1:]
 
   def write_crc(self):
     #print hex(self.result)
-    stdout.write(chr(self.result >> 8))
-    stdout.write(chr(self.result & 0xFF))
+    stdout.buffer.write(bytes([self.result >> 8]))
+    stdout.buffer.write(bytes([self.result & 0xFF]))
   
   def check(self, crc):
     #if self.result != crc:
@@ -76,14 +76,14 @@ class CRC:
     
 
 def send(index, msg):
-  crc = CRC(stdout)
-  crc.write('\xff')        # Packet start
-  crc.write(chr(index))    # Message No. inside Pipe
+  crc = CRC(stdout.buffer)
+  crc.write(b'\xff')           # Packet start
+  crc.write(bytes([index]))    # Message No. inside Pipe
   l = len(msg)
-  crc.write(chr(l >> 8))   # Message length
-  crc.write(chr(l & 0xFF)) # Message length
-  crc.write(msg)           # Payload
-  crc.write_crc()          # CRC
+  crc.write(bytes([l >> 8]))   # Message length
+  crc.write(bytes([l & 0xFF])) # Message length
+  crc.write(msg)               # Payload
+  crc.write_crc()              # CRC
   stdout.flush()
 
 
@@ -92,27 +92,27 @@ class RESET_Command:
     self.reader = reader
     
   def run(self, data):
-    if data[0] != 'X':
+    if data[0:1] != b'X':
       call(['/usr/bin/bridge-error'])
-      return chr(1)
-    if data[1:4] != '100':
+      return bytes([1])
+    if data[1:4] != b'100':
       call(['/usr/bin/bridge-error'])
-      return chr(2)
+      return bytes([2])
     call(['/usr/bin/bridge-started'])
-    return chr(0) + '161' # send the actual bridge version
+    return bytes([0]) + b'161' # send the actual bridge version
     
 class PacketReader:
   def __init__(self, processor):
     self.index = 999
     self.last_response = None
     self.processor = processor
-    self.processor.register('X', RESET_Command(self))
+    self.processor.register(b'X', RESET_Command(self))
       
   # Timed read
   def t_read(self):
     ret = select.select([stdin.fileno()], [], [], 0.050)
     if ret[0] == [stdin.fileno()]:
-      return stdin.read(1)
+      return os.read(stdin.fileno(), 1)
     return None
     
   def process(self):
@@ -150,7 +150,7 @@ class PacketReader:
     len_t = (ord(len_hi) << 8) + ord(len_lo)
     
     # Read payload
-    data = ''
+    data = b''
     for x in range(len_t):
       c = self.t_read()
       if c is None:
@@ -172,7 +172,7 @@ class PacketReader:
       return None
     
     # Check for reset command
-    if len(data) == 5 and data[0:2] == 'XX':
+    if len(data) == 5 and data[0:2] == b'XX':
       self.index = ord(index)
      
     # Check for out-of-order packets

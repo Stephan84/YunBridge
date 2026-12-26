@@ -42,9 +42,9 @@ class Processes:
       proc = Popen(cmd, stdout=PIPE, stderr=PIPE, stdin=PIPE)
       fcntl(proc.stdout.fileno(), F_SETFL, O_NONBLOCK)
       fcntl(proc.stderr.fileno(), F_SETFL, O_NONBLOCK)
-      proc.buffered_out = ''
-      proc.buffered_err = ''
-    except OSError, e:
+      proc.buffered_out = b''
+      proc.buffered_err = b''
+    except OSError as e:
       return None
     
     # Determine the next id to assign to process
@@ -83,7 +83,8 @@ class Processes:
   def try_buffer_output(self, proc):
     if len(proc.buffered_out) < 32: 
       try:
-        proc.buffered_out += proc.stdout.read(32)
+        # read() returns None if there is no output yet
+        proc.buffered_out += proc.stdout.read(32) or b''
       except IOError:
         # Traps: [Errno 11] Resource temporarily unavailable
         pass
@@ -95,7 +96,7 @@ class Processes:
     self.try_buffer_output(proc)
     if len(proc.buffered_out) < maxlen:
       res = proc.buffered_out
-      proc.buffered_out = ''
+      proc.buffered_out = b''
     else:
       res = proc.buffered_out[0:maxlen]
       proc.buffered_out = proc.buffered_out[maxlen:]
@@ -122,53 +123,53 @@ class RUN_Command:
     self.proc = processes
 
   def run(self, data):
-    id = self.proc.create(data.split('\xFE'))
+    id = self.proc.create(data.split(b'\xFE'))
     if id is None:
-      return chr(1) + chr(0);
-    return chr(0) + chr(id)
+      return bytes([1, 0])
+    return bytes([0, id])
 
 class RUNNING_Command:
   def __init__(self, processes):
     self.proc = processes
   
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     res = self.proc.is_running(id)
     if res:
-      return '\x01'
+      return b'\x01'
     else:
-      return '\x00'
+      return b'\x00'
       
 class WAIT_Command:
   def __init__(self, processes):
     self.proc = processes
   
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     res = self.proc.wait(id)
     if res is None:
       res = 0
-    return chr((res >> 8) & 0xFF) + chr(res & 0xFF)
+    return bytes([(res >> 8) & 0xFF, res & 0xFF])
 
 class CLEAN_UP_Command:
   def __init__(self, processes):
     self.proc = processes
   
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     self.proc.clean(id)
-    return ''
+    return b''
 
 class READ_OUTPUT_Command:
   def __init__(self, processes):
     self.proc = processes
   
   def run(self, data):
-    id = ord(data[0])
-    maxlen = ord(data[1])
+    id = data[0]
+    maxlen = data[1]
     res = self.proc.read_output(id, maxlen)
     if res is None:
-      return ''
+      return b''
     return res
 
 class AVAILABLE_OUTPUT_Command:
@@ -176,28 +177,28 @@ class AVAILABLE_OUTPUT_Command:
     self.proc = processes
   
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     avail = self.proc.available_output(id)
     if avail is None:
       avail = 0
-    return chr(avail)
+    return bytes([avail])
 
 class WRITE_INPUT_Command:
   def __init__(self, processes):
     self.proc = processes
   
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     data = data[1:]
     self.proc.write_input(id, data)
-    return ''
+    return b''
 
 def init(command_processor):
-  command_processor.register('R', RUN_Command(processes))
-  command_processor.register('r', RUNNING_Command(processes))
-  command_processor.register('W', WAIT_Command(processes))
-  command_processor.register('w', CLEAN_UP_Command(processes))
-  command_processor.register('O', READ_OUTPUT_Command(processes))
-  command_processor.register('o', AVAILABLE_OUTPUT_Command(processes))
-  command_processor.register('I', WRITE_INPUT_Command(processes))
+  command_processor.register(b'R', RUN_Command(processes))
+  command_processor.register(b'r', RUNNING_Command(processes))
+  command_processor.register(b'W', WAIT_Command(processes))
+  command_processor.register(b'w', CLEAN_UP_Command(processes))
+  command_processor.register(b'O', READ_OUTPUT_Command(processes))
+  command_processor.register(b'o', AVAILABLE_OUTPUT_Command(processes))
+  command_processor.register(b'I', WRITE_INPUT_Command(processes))
   

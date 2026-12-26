@@ -34,7 +34,7 @@ class Files:
     # Open file
     try:
       file = open(filename, mode)
-    except IOError, e:
+    except IOError as e:
       return [e.errno, None]
     
     # Determine the next id to assign to file
@@ -59,7 +59,7 @@ class Files:
     file = self.files[id]
     try:
       return [0, file.read(maxlen)]
-    except IOError, e:
+    except IOError as e:
       return [e.errno, None]
 
   def write(self, id, data):
@@ -70,7 +70,7 @@ class Files:
       file.write(data)
       file.flush()
       return 0
-    except IOError, e:
+    except IOError as e:
       return e.errno
 
   def seek(self, id, pos):
@@ -80,7 +80,7 @@ class Files:
     try:
       file.seek(pos)
       return 0
-    except IOError, e:
+    except IOError as e:
       return e.errno
     
   def tell(self, id):
@@ -89,7 +89,7 @@ class Files:
     file = self.files[id]
     try:
       return [0, file.tell()]
-    except IOError, e:
+    except IOError as e:
       return [e.errno, None]
 
   def isDir(self, filename):
@@ -107,81 +107,81 @@ class Files:
       size = file.tell()
       file.seek(old_position, SEEK_SET)
       return [0, size]
-    except IOError, e:
+    except IOError as e:
       return [e.errno, None]
       
 files = Files()
 
 class OPEN_Command:
   def run(self, data):
-    [err, id] = files.open(data[1:], data[0]+'b')
+    [err, id] = files.open(data[1:], chr(data[0])+'b')
     if err!=0:
-      return chr(err) + chr(0)
+      return bytes([err, 0])
     else:
-      return chr(0) + chr(id)
+      return bytes([0, id])
 
 class CLOSE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     files.close(id)
-    return '\x00'
+    return b'\x00'
       
 class READ_Command:
   def run(self, data):
-    id = ord(data[0])
-    maxlen = ord(data[1])
+    id = data[0]
+    maxlen = data[1]
     [err, res] = files.read(id, maxlen)
     if err!=0:
-      return chr(err)
+      return bytes([err])
     else:
-      return chr(0) + res
+      return bytes([0]) + res
 
 class WRITE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     data = data[1:]
     err = files.write(id, data)
-    return chr(err)
+    return bytes([err])
     
 class SEEK_Command:
   def run(self, data):
-    id = ord(data[0])
-    pos =  ord(data[1]) << 24
-    pos += ord(data[2]) << 16
-    pos += ord(data[3]) << 8
-    pos += ord(data[4])
+    id = data[0]
+    pos =  data[1] << 24
+    pos += data[2] << 16
+    pos += data[3] << 8
+    pos += data[4]
     err = files.seek(id, pos)
-    return chr(err)
+    return bytes([err])
 
 class TELL_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     [err, pos] = files.tell(id)
     if pos is None:
       pos = 0
       err = 255
     if err is None:
       err = 255
-    res = chr(err)
-    res += chr((pos>>24) & 0xFF)
-    res += chr((pos>>16) & 0xFF)
-    res += chr((pos>>8) & 0xFF)
-    res += chr(pos & 0xFF)
+    res = bytes([err])
+    res += bytes([(pos>>24) & 0xFF])
+    res += bytes([(pos>>16) & 0xFF])
+    res += bytes([(pos>>8) & 0xFF])
+    res += bytes([pos & 0xFF])
     return res
 
 class SIZE_Command:
   def run(self, data):
-    id = ord(data[0])
+    id = data[0]
     [err, size] = files.size(id)
     if size is None:
       size = 0
     if err is None:
       err = 255
-    res = chr(err)
-    res += chr((size>>24) & 0xFF)
-    res += chr((size>>16) & 0xFF)
-    res += chr((size>>8) & 0xFF)
-    res += chr(size & 0xFF)
+    res = bytes([err])
+    res += bytes([(size>>24) & 0xFF])
+    res += bytes([(size>>16) & 0xFF])
+    res += bytes([(size>>8) & 0xFF])
+    res += bytes([size & 0xFF])
     return res
 
 
@@ -189,19 +189,19 @@ class ISDIRECTORY_Command:
   def run(self, data):
     filename = data[0:]
     if files.isDir(filename) is True:
-      return chr(1)
+      return bytes([1])
     else:
-      return chr(0)
+      return bytes([0])
 
 
     
 def init(command_processor):
-  command_processor.register('F', OPEN_Command())
-  command_processor.register('f', CLOSE_Command())
-  command_processor.register('G', READ_Command())
-  command_processor.register('g', WRITE_Command())
-  command_processor.register('i', ISDIRECTORY_Command())
-  command_processor.register('s', SEEK_Command())
-  command_processor.register('S', TELL_Command())
-  command_processor.register('t', SIZE_Command())
+  command_processor.register(b'F', OPEN_Command())
+  command_processor.register(b'f', CLOSE_Command())
+  command_processor.register(b'G', READ_Command())
+  command_processor.register(b'g', WRITE_Command())
+  command_processor.register(b'i', ISDIRECTORY_Command())
+  command_processor.register(b's', SEEK_Command())
+  command_processor.register(b'S', TELL_Command())
+  command_processor.register(b't', SIZE_Command())
   

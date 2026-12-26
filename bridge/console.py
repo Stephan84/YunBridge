@@ -42,9 +42,9 @@ class Console:
     self.sockets = [ server ]
     
     # Data waiting to be transferred to sockets
-    self.sendbuffer = ''
+    self.sendbuffer = b''
     # Data waiting to be transferred to PacketProcessor
-    self.recvbuffer = ''
+    self.recvbuffer = b''
     
   def run(self):
     sockets_to_read_from, sockets_to_write_to, err = select(self.sockets, [], [], 0)
@@ -76,7 +76,7 @@ class Console:
         
   def socket_receive(self, client):
     chunk = client.recv(1024)
-    if chunk == '':
+    if chunk == b'':
       self.close(client)
       return None
     self.recvbuffer += chunk
@@ -94,7 +94,7 @@ class Console:
   def read(self, maxlen):
     if maxlen > len(self.recvbuffer):
       res = self.recvbuffer
-      self.recvbuffer = ''
+      self.recvbuffer = b''
     else:
       res = self.recvbuffer[:maxlen]
       self.recvbuffer = self.recvbuffer[maxlen:]
@@ -113,7 +113,7 @@ class Console:
     
     self.sockets.append(client)
     self.clients.append(client)
-    self.clients_sendbuffer[client] = ''
+    self.clients_sendbuffer[client] = b''
     
   def close(self, sock):
     sock.close()
@@ -126,24 +126,24 @@ console = Console()
 class WRITE_Command:
   def run(self, data):
     console.write(data)
-    return ''
+    return b''
 
 class READ_Command:
   def run(self, data):
-    len = ord(data[0])
+    len = data[0]
     return console.read(len)
     
 class CONNECTED_Command:
   def run(self, data):
     if console.is_connected():
-      return '\x01'
+      return b'\x01'
     else:
-      return '\x00'
+      return b'\x00'
       
 def init(command_processor):
-  command_processor.register('P', WRITE_Command())
-  command_processor.register('p', READ_Command())
-  command_processor.register('a', CONNECTED_Command())
+  command_processor.register(b'P', WRITE_Command())
+  command_processor.register(b'p', READ_Command())
+  command_processor.register(b'a', CONNECTED_Command())
   command_processor.register_runner(console)
 
 def test():
