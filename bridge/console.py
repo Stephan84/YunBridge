@@ -75,7 +75,11 @@ class Console:
         self.close(client)
         
   def socket_receive(self, client):
-    chunk = client.recv(1024)
+    try:
+      chunk = client.recv(1024)
+    except IOError:
+      # Connection reset
+      chunk = b''
     if chunk == b'':
       self.close(client)
       return None
