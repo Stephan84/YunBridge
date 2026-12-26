@@ -64,7 +64,8 @@ flash is almost full.
 5. Wait three minutes, look up the new address in your router, open it in the
    browser and set a password.
 
-Wi-Fi is off by default.
+Wi-Fi is off by default. When you join a network in the web interface, choose the
+firewall zone `lan`. Otherwise the firewall blocks the web addresses.
 
 If you don't need Wi-Fi, you can save space and memory. Remove
 `dnsmasq odhcpd-ipv6only ppp ppp-mod-pppoe kmod-ath9k wpad-basic-mbedtls` from
@@ -83,7 +84,8 @@ ssh root@<address> apk add --allow-untrusted /tmp/yunbridge.apk
 
 `--allow-untrusted` is needed because the package is not signed by OpenWrt.
 
-Upload a sketch that uses the bridge. The blue LED turns on when it is connected.
+Upload a sketch that uses the bridge. The blue LED turns on when the bridge is
+connected. It does not show Wi-Fi.
 The first start takes about 30 seconds. After power on it takes about 100 seconds
 until Linux is ready.
 

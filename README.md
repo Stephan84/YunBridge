@@ -55,7 +55,7 @@ sensor:
 - The open Wi-Fi for the first setup.
 - Uploading sketches over the network. Use USB.
 
-Tested on one Yún over Ethernet. Wi-Fi is not tested yet.
+Tested on one Yún over Ethernet and Wi-Fi.
 
 ## Development
 
