@@ -32,6 +32,12 @@ import utils
 
 json_server = TCPJSONServer('127.0.0.1', 5700)
 
+# The sketch only knows text, other JSON values are sent as JSON
+def to_bytes(value):
+  if type(value) is not str:
+    value = streamingjson.write(value)
+  return utils.encode(value)
+
 class Mailbox:
   def __init__(self):
     self.incoming = deque()
@@ -51,7 +57,7 @@ class Mailbox:
     command = msg['command']
 
     if command == 'raw':
-      self.incoming.append(msg['data'])
+      self.incoming.append(to_bytes(msg['data']))
       return
 
     if command == 'get':
@@ -128,7 +134,7 @@ class RECV_Command:
     if msg is None:
       return b''
     else:
-      return utils.encode(msg)
+      return msg
 
 class AVAILABLE_Command:
   def run(self, data):
@@ -136,7 +142,6 @@ class AVAILABLE_Command:
     if msg is None:
       return b'\x00\x00'
     else:
-      msg = utils.encode(msg)
       l = (len(msg) >> 8) & 0xFF
       h = len(msg) & 0xff
       return bytes([l, h])
@@ -147,7 +152,7 @@ class DATASTORE_GET_Command:
     if res is None:
       return b''
     else:
-      return utils.encode(res)
+      return to_bytes(res)
     
 class DATASTORE_PUT_Command:
   def run(self, data):
