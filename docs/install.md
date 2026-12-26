@@ -7,71 +7,27 @@ Connect the Yún with USB and Ethernet.
 Needed once. If the Yún starts with `autoboot in 4 seconds (stop with 'ard')`,
 it already has the right one.
 
-**This can brick the Yún. Without a working bootloader you need an external
-programmer.** Make a
-[backup](https://github.com/cowboydaniel/arduino-yun-2026/blob/main/docs/recovery.md)
-first.
+The old firmware needs old SSH algorithms. Put this into `~/.ssh/config`:
 
-1. Download Arduino's [updater 1.2](https://github.com/arduino/yun-go-updater/releases/tag/1.2).
-   Put the two files from its `tftp` folder on a TFTP server, as `uboot.bin`
-   (182492 bytes) and `lede.bin` (10485764 bytes).
-2. Upload the example *Bridge > YunSerialTerminal*. Open the serial monitor with
-   115200 baud and *Newline*.
-3. Type `reboot` and stop the bootloader with any key or with `lin`, depending on
-   the version.
-4. Load the new bootloader. Use your own IP addresses.
+```
+Host yun-old
+    HostName <address>
+    User root
+    HostKeyAlgorithms +ssh-rsa
+    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+```
 
-   ```
-   setenv serverip 192.168.1.10
-   setenv ipaddr 192.168.1.20
-   tftpboot 0x80060000 uboot.bin
-   ```
+**The next step can brick the Yún. Without a working bootloader you need an
+external programmer.** Make a backup first:
 
-   Stop here if you don't see `Bytes transferred = 182492`.
+```sh
+for n in 0 1 2 3 4 5 6; do ssh yun-old "cat /dev/mtd$n" > mtd$n.bin; done
+```
 
-   ```
-   erase 0x9f000000 +0x40000
-   cp.b 0x80060000 0x9f000000 0x2c8dc
-   ```
-
-   Check the start and the end. The values on the right have to be the same in
-   both blocks of a pair. If not, repeat `erase` and `cp.b`. Don't restart before
-   they match.
-
-   ```
-   md.l 0x80060000 40
-   md.l 0x9f000000 40
-
-   md.l 0x8008c800 37
-   md.l 0x9f02c800 37
-   ```
-
-   Delete the old settings and restart:
-
-   ```
-   erase 0x9f040000 +0x10000
-   reset
-   ```
-
-5. Stop the new bootloader with `ard` and load LEDE, Arduino's last firmware:
-
-   ```
-   setenv board Yun
-   saveenv
-   setenv serverip 192.168.1.10
-   setenv ipaddr 192.168.1.20
-   tftpboot 0x80060000 lede.bin
-   crc32 0x80060000 0xa00004
-   ```
-
-   Stop here if the result is not `18b96199`.
-
-   ```
-   erase 0x9f050000 +0xa00004
-   cp.b 0x80060000 0x9f050000 0xa00004
-   cmp.b 0x80060000 0x9f050000 0xa00004
-   reset
-   ```
+Now follow Arduino's guide
+[Yún Firmware Updater](https://docs.arduino.cc/tutorials/yun-rev2/yun-updater).
+It installs the new bootloader and LEDE 17.11, Arduino's last firmware. If the
+updater gets stuck, you can do it [by hand](bootloader.md).
 
 ## 2. OpenWrt
 
@@ -83,7 +39,7 @@ flash is almost full.
 2. Add to the packages:
 
    ```
-   python3-light python3-openssl ca-certificates coreutils-stty uhttpd-mod-ucode ucode-mod-socket
+   python3-light python3-openssl ca-certificates curl coreutils-stty uhttpd-mod-ucode ucode-mod-socket
    ```
 
 3. By default OpenWrt acts as a router with its own DHCP server. Use this first
@@ -101,8 +57,8 @@ flash is almost full.
    settings on the Yún.
 
    ```sh
-   scp -O openwrt-*-sysupgrade.bin root@<address>:/tmp/openwrt.bin
-   ssh root@<address> sysupgrade -n /tmp/openwrt.bin
+   scp -O openwrt-*-sysupgrade.bin yun-old:/tmp/openwrt.bin
+   ssh yun-old sysupgrade -n /tmp/openwrt.bin
    ```
 
 5. Wait three minutes, look up the new address in your router, open it in the
