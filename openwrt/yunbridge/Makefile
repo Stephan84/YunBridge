@@ -4,7 +4,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=yunbridge
 PKG_VERSION:=1.6.1
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_LICENSE:=GPL-2.0-or-later
 
@@ -39,7 +39,13 @@ endef
 define Package/yunbridge/install
 	$(INSTALL_DIR) $(1)/usr/lib/yunbridge
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/*.py $(1)/usr/lib/yunbridge/
-	$(CP) ./files/* $(1)/
+	$(INSTALL_DATA) ./files/usr/lib/yunbridge/rest.uc $(1)/usr/lib/yunbridge/
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(INSTALL_BIN) ./files/usr/bin/* $(1)/usr/bin/
+	$(INSTALL_DIR) $(1)/etc/config
+	$(INSTALL_CONF) ./files/etc/config/yunbridge $(1)/etc/config/
+	$(INSTALL_DIR) $(1)/etc/uci-defaults
+	$(INSTALL_BIN) ./files/etc/uci-defaults/90-yunbridge $(1)/etc/uci-defaults/
 endef
 
 $(eval $(call BuildPackage,yunbridge))
