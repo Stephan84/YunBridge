@@ -234,12 +234,6 @@ class WRITE_END_Command:
     else:
       return bytes([1])
 
-class CLOSE_Command:
-  def run(self, data):
-    id = data[0]
-    server.close(id)
-    return b''
-
 class RECV_BEGIN_Command:
   def run(self, data):
     id = data[0]
