@@ -2,7 +2,7 @@
 
 import sys
 
-sys.path.insert(0, '/usr/lib/python2.7/bridge/')
+sys.path.insert(0, '/usr/lib/yunbridge/')
 
 from bridgeclient import BridgeClient as bridgeclient
 

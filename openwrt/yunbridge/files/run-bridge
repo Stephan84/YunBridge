@@ -1,0 +1,9 @@
+#!/bin/sh
+# Started by the sketch, Bridge.begin() types this command into the console
+
+# Without this the sketch takes the echo of its own packets for an answer
+stty -F /dev/ttyATH0 -echo
+
+cd /usr/lib/yunbridge
+
+exec python3 -u bridge.py 2> /tmp/bridge.py-stderr.log

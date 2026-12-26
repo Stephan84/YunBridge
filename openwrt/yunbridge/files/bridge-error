@@ -1,0 +1,6 @@
+#!/bin/sh
+
+cd /sys/class/leds/blue:wlan
+echo timer > trigger
+echo 100 > delay_on
+echo 100 > delay_off

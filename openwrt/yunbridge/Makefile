@@ -1,0 +1,41 @@
+# This is free software, licensed under the GNU General Public License v2.
+
+include $(TOPDIR)/rules.mk
+
+PKG_NAME:=yunbridge
+PKG_VERSION:=1.6.1
+PKG_RELEASE:=1
+
+PKG_LICENSE:=GPL-2.0-or-later
+
+include $(INCLUDE_DIR)/package.mk
+
+define Package/yunbridge
+  SECTION:=utils
+  CATEGORY:=Utilities
+  TITLE:=Arduino Yun bridge
+  URL:=https://github.com/Stephan84/YunBridge
+  DEPENDS:=+python3-light +python3-openssl +ca-certificates +coreutils-stty
+  PKGARCH:=all
+endef
+
+define Package/yunbridge/description
+  Lets Linux and the sketch on an Arduino Yun talk to each other.
+endef
+
+define Build/Prepare
+	$(INSTALL_DIR) $(PKG_BUILD_DIR)
+	$(CP) ../../bridge/*.py $(PKG_BUILD_DIR)/
+endef
+
+define Build/Compile
+endef
+
+define Package/yunbridge/install
+	$(INSTALL_DIR) $(1)/usr/lib/yunbridge
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/*.py $(1)/usr/lib/yunbridge/
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(INSTALL_BIN) ./files/* $(1)/usr/bin/
+endef
+
+$(eval $(call BuildPackage,yunbridge))
