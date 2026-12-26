@@ -9,7 +9,7 @@ This is [Arduino's bridge](https://github.com/arduino/YunBridge), ported to
 Python 3 and packaged for OpenWrt 25.12. Sketches and the Bridge library work
 without changes. No need to throw the board away.
 
-**[Installation](docs/install.md)**
+**[Installation](docs/install.md)** | [Changelog](CHANGELOG.md)
 
 ## Web addresses
 
