@@ -54,7 +54,6 @@ sensor:
 - Arduino's web panel. OpenWrt has its own web interface.
 - The open Wi-Fi for the first setup.
 - Uploading sketches over the network. Use USB.
-- `HttpClient` needs `apk add curl`.
 
 Tested on one Yún over Ethernet. Wi-Fi is not tested yet.
 

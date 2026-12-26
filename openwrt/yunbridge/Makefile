@@ -15,7 +15,7 @@ define Package/yunbridge
   CATEGORY:=Utilities
   TITLE:=Arduino Yun bridge
   URL:=https://github.com/Stephan84/YunBridge
-  DEPENDS:=+python3-light +python3-openssl +ca-certificates +coreutils-stty \
+  DEPENDS:=+python3-light +python3-openssl +ca-certificates +curl +coreutils-stty \
 	+uhttpd +uhttpd-mod-ucode +ucode-mod-socket +ucode-mod-ubus +ucode-mod-uci
   PKGARCH:=all
 endef
