@@ -1,0 +1,922 @@
+{
+ "console": [
+  [
+   "not connected",
+   "\u0000"
+  ],
+  [
+   "write to nobody",
+   ""
+  ],
+  [
+   "read nothing",
+   ""
+  ],
+  [
+   "connected",
+   "\u0001"
+  ],
+  [
+   "write",
+   ""
+  ],
+  [
+   "received",
+   "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff"
+  ],
+  [
+   "read",
+   "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff"
+  ],
+  [
+   "echo to the other client",
+   "echo"
+  ],
+  [
+   "echo read",
+   "echo"
+  ],
+  [
+   "one left",
+   "\u0001"
+  ],
+  [
+   "disconnected",
+   "\u0000"
+  ]
+ ],
+ "crash_console_reset": [
+  [
+   "connected",
+   "\u0001"
+  ],
+  [
+   "connected afterwards",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_empty_packet": [
+  [
+   "",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_escaped_unicode": [
+  [
+   "stored",
+   "<closed> "
+  ],
+  [
+   "get",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_file_bad_mode": [
+  [
+   "Fz/tmp/x",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_file_read_closed": [
+  [
+   "G\t\u0005",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_file_seek_closed": [
+  [
+   "s\t\u0000\u0000\u0000\u0000",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_file_write_closed": [
+  [
+   "g\tx",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_number_in_datastore": [
+  [
+   "stored",
+   "{\"key\": \"n\", \"response\": \"put\", \"value\": 5}"
+  ],
+  [
+   "get",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_read_from_write_only_file": [
+  [
+   "open",
+   "\u0000\u0000"
+  ],
+  [
+   "read",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_short_packet": [
+  [
+   "r",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_udp_close": [
+  [
+   "ec\u00da127.0.0.1",
+   "\u0000\u0000"
+  ],
+  [
+   "q\u0000",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_unknown_command": [
+  [
+   "?",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_write_to_ended_process": [
+  [
+   "run",
+   "\u0000\u0000"
+  ],
+  [
+   "wait",
+   "\u0000\u0000"
+  ],
+  [
+   "write",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "crash_write_to_read_only_file": [
+  [
+   "open",
+   "\u0000\u0000"
+  ],
+  [
+   "write",
+   "<bridge died>"
+  ],
+  [
+   "works afterwards",
+   "<bridge died>"
+  ]
+ ],
+ "datastore": [
+  [
+   "missing",
+   ""
+  ],
+  [
+   "put",
+   "\u0001"
+  ],
+  [
+   "get",
+   "value"
+  ],
+  [
+   "put empty",
+   "\u0001"
+  ],
+  [
+   "get empty",
+   ""
+  ],
+  [
+   "put without separator",
+   "\u0000"
+  ],
+  [
+   "put too many",
+   "\u0000"
+  ],
+  [
+   "put utf-8",
+   "\u0001"
+  ],
+  [
+   "get utf-8",
+   "gr\u00c3\u00bc\u00c3\u009fe"
+  ],
+  [
+   "json get",
+   "{\"key\": \"key\", \"response\": \"get\", \"value\": \"value\"}"
+  ],
+  [
+   "json get utf-8",
+   "{\"key\": \"utf\", \"response\": \"get\", \"value\": \"gr\\u00c3\\u00bc\\u00c3\\u009fe\"}"
+  ],
+  [
+   "json get missing",
+   "{\"key\": \"nothing\", \"response\": \"get\", \"value\": null}"
+  ],
+  [
+   "json put",
+   "{\"key\": \"k2\", \"response\": \"put\", \"value\": \"v \\\"2\\\" \\\\ / \\n\\t\"}"
+  ],
+  [
+   "get from json",
+   "v \"2\" \\ / \n\t"
+  ],
+  [
+   "json put utf-8",
+   "{\"key\": \"k3\", \"response\": \"put\", \"value\": \"\\u00c3\\u00a4\\u00e2\\u0082\\u00ac\"}"
+  ],
+  [
+   "get utf-8 from json",
+   "\u00c3\u00a4\u00e2\u0082\u00ac"
+  ],
+  [
+   "json get all",
+   "{\"response\": \"get\", \"value\": {\"empty\": \"\", \"k2\": \"v \\\"2\\\" \\\\ / \\n\\t\", \"k3\": \"\\u00c3\\u00a4\\u00e2\\u0082\\u00ac\", \"key\": \"value\", \"utf\": \"gr\\u00c3\\u00bc\\u00c3\\u009fe\"}}"
+  ],
+  [
+   "json delete",
+   "{\"key\": \"k2\", \"response\": \"delete\", \"value\": \"v \\\"2\\\" \\\\ / \\n\\t\"}"
+  ],
+  [
+   "json delete missing",
+   "{\"key\": \"k2\", \"response\": \"delete\"}"
+  ],
+  [
+   "deleted",
+   ""
+  ],
+  [
+   "json in pieces",
+   "{\"key\": \"split\", \"response\": \"put\", \"value\": \"\\u00c3\\u00a4\"}"
+  ],
+  [
+   "json number",
+   "{\"key\": \"n\", \"response\": \"put\", \"value\": [1, -2, 2.5, true, false, null, {\"a\": \"b\"}]}"
+  ],
+  [
+   "works afterwards",
+   "{\"key\": \"key\", \"response\": \"get\", \"value\": \"value\"}"
+  ]
+ ],
+ "datastore_binary": [
+  [
+   "put binary",
+   "\u0001"
+  ],
+  [
+   "get binary",
+   "\u0001\u0080\u00ff\"\\"
+  ],
+  [
+   "binary over json",
+   "unchanged"
+  ]
+ ],
+ "files": [
+  [
+   "open for writing",
+   "\u0000\u0000"
+  ],
+  [
+   "write",
+   "\u0000"
+  ],
+  [
+   "tell",
+   "\u0000\u0000\u0000\u0001\u0000"
+  ],
+  [
+   "size",
+   "\u0000\u0000\u0000\u0001\u0000"
+  ],
+  [
+   "seek",
+   "\u0000"
+  ],
+  [
+   "tell after seek",
+   "\u0000\u0000\u0000\u0000\u0005"
+  ],
+  [
+   "close",
+   "\u0000"
+  ],
+  [
+   "close twice",
+   "\u0000"
+  ],
+  [
+   "tell closed",
+   "\u00ff\u0000\u0000\u0000\u0000"
+  ],
+  [
+   "size closed",
+   "\u00ff\u0000\u0000\u0000\u0000"
+  ],
+  [
+   "open for reading",
+   "\u0000\u0000"
+  ],
+  [
+   "read",
+   "\u0000\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe"
+  ],
+  [
+   "read last",
+   "\u0000\u00ff"
+  ],
+  [
+   "read at the end",
+   "\u0000"
+  ],
+  [
+   "seek again",
+   "\u0000"
+  ],
+  [
+   "read after seek",
+   "\u0000\u00fe\u00ff"
+  ],
+  [
+   "close reading",
+   "\u0000"
+  ],
+  [
+   "open for appending",
+   "\u0000\u0000"
+  ],
+  [
+   "tell appending",
+   "\u0000\u0000\u0000\u0000\u0000"
+  ],
+  [
+   "append",
+   "\u0000"
+  ],
+  [
+   "size appended",
+   "\u0000\u0000\u0000\u0001\u0003"
+  ],
+  [
+   "close appending",
+   "\u0000"
+  ],
+  [
+   "content",
+   "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ffend"
+  ],
+  [
+   "missing file",
+   "\u0002\u0000"
+  ],
+  [
+   "directory",
+   "\u0015\u0000"
+  ],
+  [
+   "is directory",
+   "\u0001"
+  ],
+  [
+   "is no directory",
+   "\u0000"
+  ],
+  [
+   "non-ascii name",
+   "\u0000\u0000"
+  ]
+ ],
+ "handshake": [
+  [
+   "wrong version",
+   "\u0002"
+  ],
+  [
+   "wrong command",
+   "\u0001"
+  ],
+  [
+   "begin",
+   "\u0000161"
+  ]
+ ],
+ "mailbox": [
+  [
+   "empty",
+   "\u0000\u0000"
+  ],
+  [
+   "read empty",
+   ""
+  ],
+  [
+   "available",
+   "\u0000\b"
+  ],
+  [
+   "read",
+   "hello \u00c3\u00a4"
+  ],
+  [
+   "second available",
+   "\u0000\u0006"
+  ],
+  [
+   "read second",
+   "second"
+  ],
+  [
+   "empty again",
+   "\u0000\u0000"
+  ],
+  [
+   "send",
+   ""
+  ],
+  [
+   "received",
+   "{\"data\": \"to linux \\u00c3\\u00a4\", \"request\": \"raw\"}"
+  ],
+  [
+   "send json",
+   ""
+  ],
+  [
+   "json received",
+   "{\"data\": {\"a\": [1, \"\\u00c3\\u00a4\"]}, \"request\": \"raw\"}"
+  ],
+  [
+   "send broken json",
+   ""
+  ],
+  [
+   "broken json received",
+   "{\"data\": \"{\\\"a\\\":\", \"request\": \"raw\"}"
+  ],
+  [
+   "long available",
+   "\u0002\u00bc"
+  ],
+  [
+   "read long",
+   "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  ]
+ ],
+ "packets": [
+  [
+   "store",
+   "\u0001"
+  ],
+  [
+   "repeated packet",
+   "\u0001"
+  ],
+  [
+   "not stored twice",
+   "one"
+  ],
+  [
+   "noise before a packet",
+   "one"
+  ],
+  [
+   "broken crc",
+   "<no answer>"
+  ],
+  [
+   "half a packet",
+   "<no answer>"
+  ],
+  [
+   "works afterwards",
+   "one"
+  ],
+  [
+   "index overflow",
+   "ok"
+  ],
+  [
+   "long packet",
+   "\u0001"
+  ],
+  [
+   "long answer",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ]
+ ],
+ "processes": [
+  [
+   "run",
+   "\u0000\u0000"
+  ],
+  [
+   "wait",
+   "\u0000\u0003"
+  ],
+  [
+   "running after exit",
+   "\u0000"
+  ],
+  [
+   "available",
+   "\u0003"
+  ],
+  [
+   "read 2",
+   "a\u00ff"
+  ],
+  [
+   "read rest",
+   "b"
+  ],
+  [
+   "read nothing",
+   ""
+  ],
+  [
+   "available nothing",
+   "\u0000"
+  ],
+  [
+   "clean up",
+   ""
+  ],
+  [
+   "clean up twice",
+   ""
+  ],
+  [
+   "second run",
+   "\u0000\u0000"
+  ],
+  [
+   "running",
+   "\u0001"
+  ],
+  [
+   "no output yet",
+   ""
+  ],
+  [
+   "nothing available yet",
+   "\u0000"
+  ],
+  [
+   "write",
+   ""
+  ],
+  [
+   "every byte",
+   "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff"
+  ],
+  [
+   "kill",
+   ""
+  ],
+  [
+   "running after kill",
+   "\u0000"
+  ],
+  [
+   "unknown program",
+   "\u0001\u0000"
+  ],
+  [
+   "empty program",
+   "\u0001\u0000"
+  ],
+  [
+   "not executable",
+   "\u0001\u0000"
+  ],
+  [
+   "killed by signal",
+   "\u0000\u0000"
+  ],
+  [
+   "wait for killed",
+   "\u00ff\u00f7"
+  ],
+  [
+   "lots of output",
+   "\u0000\u0001"
+  ],
+  [
+   "all of it",
+   "line 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\nline 40\nline 41\nline 42\nline 43\nline 44\nline 45\nline 46\nline 47\nline 48\nline 49\nline 50\nline 51\nline 52\nline 53\nline 54\nline 55\nline 56\nline 57\nline 58\nline 59\nline 60\nline 61\nline 62\nline 63\nline 64\nline 65\nline 66\nline 67\nline 68\nline 69\nline 70\nline 71\nline 72\nline 73\nline 74\nline 75\nline 76\nline 77\nline 78\nline 79\nline 80\nline 81\nline 82\nline 83\nline 84\nline 85\nline 86\nline 87\nline 88\nline 89\nline 90\nline 91\nline 92\nline 93\nline 94\nline 95\nline 96\nline 97\nline 98\nline 99\nline 100\nline 101\nline 102\nline 103\nline 104\nline 105\nline 106\nline 107\nline 108\nline 109\nline 110\nline 111\nline 112\nline 113\nline 114\nline 115\nline 116\nline 117\nline 118\nline 119\nline 120\nline 121\nline 122\nline 123\nline 124\nline 125\nline 126\nline 127\nline 128\nline 129\nline 130\nline 131\nline 132\nline 133\nline 134\nline 135\nline 136\nline 137\nline 138\nline 139\nline 140\nline 141\nline 142\nline 143\nline 144\nline 145\nline 146\nline 147\nline 148\nline 149\nline 150\nline 151\nline 152\nline 153\nline 154\nline 155\nline 156\nline 157\nline 158\nline 159\nline 160\nline 161\nline 162\nline 163\nline 164\nline 165\nline 166\nline 167\nline 168\nline 169\nline 170\nline 171\nline 172\nline 173\nline 174\nline 175\nline 176\nline 177\nline 178\nline 179\nline 180\nline 181\nline 182\nline 183\nline 184\nline 185\nline 186\nline 187\nline 188\nline 189\nline 190\nline 191\nline 192\nline 193\nline 194\nline 195\nline 196\nline 197\nline 198\nline 199\nline 200\nline 201\nline 202\nline 203\nline 204\nline 205\nline 206\nline 207\nline 208\nline 209\nline 210\nline 211\nline 212\nline 213\nline 214\nline 215\nline 216\nline 217\nline 218\nline 219\nline 220\nline 221\nline 222\nline 223\nline 224\nline 225\nline 226\nline 227\nline 228\nline 229\nline 230\nline 231\nline 232\nline 233\nline 234\nline 235\nline 236\nline 237\nline 238\nline 239\nline 240\nline 241\nline 242\nline 243\nline 244\nline 245\nline 246\nline 247\nline 248\nline 249\nline 250\nline 251\nline 252\nline 253\nline 254\nline 255\nline 256\nline 257\nline 258\nline 259\nline 260\nline 261\nline 262\nline 263\nline 264\nline 265\nline 266\nline 267\nline 268\nline 269\nline 270\nline 271\nline 272\nline 273\nline 274\nline 275\nline 276\nline 277\nline 278\nline 279\nline 280\nline 281\nline 282\nline 283\nline 284\nline 285\nline 286\nline 287\nline 288\nline 289\nline 290\nline 291\nline 292\nline 293\nline 294\nline 295\nline 296\nline 297\nline 298\nline 299\nline 300\nline 301\nline 302\nline 303\nline 304\nline 305\nline 306\nline 307\nline 308\nline 309\nline 310\nline 311\nline 312\nline 313\nline 314\nline 315\nline 316\nline 317\nline 318\nline 319\nline 320\nline 321\nline 322\nline 323\nline 324\nline 325\nline 326\nline 327\nline 328\nline 329\nline 330\nline 331\nline 332\nline 333\nline 334\nline 335\nline 336\nline 337\nline 338\nline 339\nline 340\nline 341\nline 342\nline 343\nline 344\nline 345\nline 346\nline 347\nline 348\nline 349\nline 350\nline 351\nline 352\nline 353\nline 354\nline 355\nline 356\nline 357\nline 358\nline 359\nline 360\nline 361\nline 362\nline 363\nline 364\nline 365\nline 366\nline 367\nline 368\nline 369\nline 370\nline 371\nline 372\nline 373\nline 374\nline 375\nline 376\nline 377\nline 378\nline 379\nline 380\nline 381\nline 382\nline 383\nline 384\nline 385\nline 386\nline 387\nline 388\nline 389\nline 390\nline 391\nline 392\nline 393\nline 394\nline 395\nline 396\nline 397\nline 398\nline 399\n"
+  ],
+  [
+   "unknown id running",
+   "\u0000"
+  ],
+  [
+   "unknown id wait",
+   "\u0000\u0000"
+  ],
+  [
+   "unknown id read",
+   ""
+  ],
+  [
+   "unknown id available",
+   "\u0000"
+  ],
+  [
+   "unknown id write",
+   ""
+  ],
+  [
+   "argument bytes",
+   "\u0000\u0002"
+  ],
+  [
+   "argument bytes back",
+   "\u00c3\u00a4 \u00e4\n"
+  ]
+ ],
+ "quit": [
+  [
+   "output",
+   "Goodbye...\n<empty answer>"
+  ],
+  [
+   "exit code",
+   0
+  ]
+ ],
+ "tcp_client": [
+  [
+   "connect",
+   "\u0000"
+  ],
+  [
+   "no longer connecting",
+   "\u0000"
+  ],
+  [
+   "connected",
+   "\u0001"
+  ],
+  [
+   "write",
+   ""
+  ],
+  [
+   "request",
+   "GET / HTTP/1.0\r\n\r\n"
+  ],
+  [
+   "answer",
+   "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+  ],
+  [
+   "server closed",
+   "\u0000"
+  ],
+  [
+   "connect by name",
+   "\u0001"
+  ],
+  [
+   "refused",
+   "\u0000"
+  ],
+  [
+   "not connected",
+   "\u0000"
+  ]
+ ],
+ "tcp_server": [
+  [
+   "accept without server",
+   ""
+  ],
+  [
+   "listen",
+   "\u0001"
+  ],
+  [
+   "nobody",
+   ""
+  ],
+  [
+   "accept",
+   "\u0000"
+  ],
+  [
+   "connected",
+   "\u0001"
+  ],
+  [
+   "connecting",
+   "\u0000"
+  ],
+  [
+   "read nothing",
+   ""
+  ],
+  [
+   "read",
+   "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff"
+  ],
+  [
+   "write",
+   ""
+  ],
+  [
+   "received",
+   "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff"
+  ],
+  [
+   "second client",
+   "\u0001"
+  ],
+  [
+   "write to all",
+   ""
+  ],
+  [
+   "first got",
+   "all"
+  ],
+  [
+   "second got",
+   "all"
+  ],
+  [
+   "close first",
+   ""
+  ],
+  [
+   "first closed",
+   ""
+  ],
+  [
+   "connected after close",
+   "\u0000"
+  ],
+  [
+   "read after close",
+   ""
+  ],
+  [
+   "write after close",
+   ""
+  ],
+  [
+   "close twice",
+   ""
+  ],
+  [
+   "client gone",
+   "\u0000"
+  ],
+  [
+   "read what is left",
+   "bye"
+  ],
+  [
+   "listen again",
+   "\u0001"
+  ]
+ ],
+ "udp": [
+  [
+   "create",
+   "\u0000\u0000"
+  ],
+  [
+   "nothing received",
+   "\u0000\u0000\u0000"
+  ],
+  [
+   "nothing available",
+   "\u0000\u0000\u0000"
+  ],
+  [
+   "no address",
+   "\u0000"
+  ],
+  [
+   "read nothing",
+   ""
+  ],
+  [
+   "write without begin",
+   "\u0000"
+  ],
+  [
+   "end without begin",
+   "\u0000"
+  ],
+  [
+   "begin",
+   "\u0001"
+  ],
+  [
+   "write",
+   "\u0001"
+  ],
+  [
+   "write more",
+   "\u0001"
+  ],
+  [
+   "end",
+   "\u0001"
+  ],
+  [
+   "received",
+   "one \u00fftwo"
+  ],
+  [
+   "packet",
+   "\u0001\u0001\u0000"
+  ],
+  [
+   "available",
+   "\u0001\u0001\u0000"
+  ],
+  [
+   "address",
+   "\u0001\u007f\u0000\u0000\u0001c\u00d8"
+  ],
+  [
+   "read",
+   "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abc"
+  ],
+  [
+   "read more",
+   "defghijklmnopqrstuvwxyz{|}~\u007f\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff"
+  ],
+  [
+   "all read",
+   "\u0001\u0000\u0000"
+  ],
+  [
+   "unknown id",
+   "\u0000"
+  ],
+  [
+   "begin unknown id",
+   "\u0000"
+  ],
+  [
+   "broadcast",
+   "\u0001"
+  ]
+ ]
+}
