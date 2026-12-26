@@ -27,10 +27,16 @@
 ##
 ##    Copyright 2013 Arduino LLC (http://www.arduino.cc/)
 
+import syslog
 import time
 
 import packet
 from packet import cbreak
+
+# For errors nobody thought of, they must not stop the bridge. The system log
+# has a limited size, a file in /tmp would fill the memory.
+def log_error(what, e):
+  syslog.syslog(syslog.LOG_ERR, 'bridge: %s failed: %r' % (what, e))
 
 class CommandProcessor:
   def __init__(self):
@@ -46,7 +52,10 @@ class CommandProcessor:
          
   def run(self):
     for runner in self.runners:
-      runner.run()
+      try:
+        runner.run()
+      except Exception as e:
+        log_error(runner.__class__.__name__, e)
       
   def process(self, data):
     if data == b'XXXXX':
@@ -59,8 +68,12 @@ class CommandProcessor:
         if 'reset' in dir(cmd):
           cmd.reset()
 
-    cmd = self.commands[data[0:1]]
-    return cmd.run(data[1:])
+    try:
+      cmd = self.commands[data[0:1]]
+      return cmd.run(data[1:])
+    except Exception as e:
+      log_error('command %r' % data[:20], e)
+      return b''
 
 cp = CommandProcessor()
 
