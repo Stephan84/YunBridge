@@ -113,8 +113,12 @@ class Processes:
     if id not in self.processes:
       return
     proc = self.processes[id]
-    proc.stdin.write(data)
-    proc.stdin.flush()
+    try:
+      proc.stdin.write(data)
+      proc.stdin.flush()
+    except IOError:
+      # The process has ended
+      pass
     
 processes = Processes()
 
