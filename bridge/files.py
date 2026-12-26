@@ -25,6 +25,12 @@
 ##
 ##    Copyright 2013 Arduino LLC (http://www.arduino.cc/)
 
+from errno import EINVAL
+
+# Some errors have no number, like reading from a file opened for writing
+def error_code(e):
+  return e.errno or 255
+
 class Files:
   def __init__(self):
     self.files = { }
@@ -35,7 +41,10 @@ class Files:
     try:
       file = open(filename, mode)
     except IOError as e:
-      return [e.errno, None]
+      return [error_code(e), None]
+    except ValueError:
+      # wrong mode
+      return [EINVAL, None]
     
     # Determine the next id to assign to file
     while self.next_id in self.files:
@@ -55,33 +64,33 @@ class Files:
   
   def read(self, id, maxlen):
     if id not in self.files:
-      return None
+      return [255, None]
     file = self.files[id]
     try:
       return [0, file.read(maxlen)]
     except IOError as e:
-      return [e.errno, None]
+      return [error_code(e), None]
 
   def write(self, id, data):
     if id not in self.files:
-      return None
+      return 255
     file = self.files[id]
     try:
       file.write(data)
       file.flush()
       return 0
     except IOError as e:
-      return e.errno
+      return error_code(e)
 
   def seek(self, id, pos):
     if id not in self.files:
-      return None
+      return 255
     file = self.files[id]
     try:
       file.seek(pos)
       return 0
     except IOError as e:
-      return e.errno
+      return error_code(e)
     
   def tell(self, id):
     if id not in self.files:
@@ -90,7 +99,7 @@ class Files:
     try:
       return [0, file.tell()]
     except IOError as e:
-      return [e.errno, None]
+      return [error_code(e), None]
 
   def isDir(self, filename):
     from os import path
@@ -108,7 +117,7 @@ class Files:
       file.seek(old_position, SEEK_SET)
       return [0, size]
     except IOError as e:
-      return [e.errno, None]
+      return [error_code(e), None]
       
 files = Files()
 
