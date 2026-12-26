@@ -114,11 +114,15 @@ class SocketClient:
     # send data to socket
     if len(wr) > 0:
       if len(self.txbuff) > 0:
-        if self.isSSL:
-          self.conn.sendall(self.txbuff)
-          sent = len(self.txbuff)
-        else:
-          sent = self.sock.send(self.txbuff)
+        try:
+          if self.isSSL:
+            self.conn.sendall(self.txbuff)
+            sent = len(self.txbuff)
+          else:
+            sent = self.sock.send(self.txbuff)
+        except IOError:
+          self.close()
+          return
         self.txbuff = self.txbuff[sent:]
 
   def recv(self, maxlen):
@@ -168,7 +172,12 @@ class SocketServer:
   def connectSSL(self, address, port):
     # Determine the next id to assign to socket
     client = SocketClient()
-    client.connectSSL(address, port)
+    try:
+      client.connectSSL(address, port)
+    except (IOError, ValueError):
+      # Not reachable or a wrong certificate
+      client.close()
+      return None
     while self.next_id in self.clients:
       self.next_id = (self.next_id + 1) % 256
     self.clients[self.next_id] = client
