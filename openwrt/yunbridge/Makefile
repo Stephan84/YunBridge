@@ -4,7 +4,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=yunbridge
 PKG_VERSION:=1.6.1
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 PKG_LICENSE:=GPL-2.0-or-later
 
@@ -44,6 +44,7 @@ define Package/yunbridge/install
 	$(INSTALL_BIN) ./files/usr/bin/* $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/etc/config
 	$(INSTALL_CONF) ./files/etc/config/yunbridge $(1)/etc/config/
+	$(INSTALL_DATA) ./files/etc/avrdude-yun.conf $(1)/etc/
 	$(INSTALL_DIR) $(1)/etc/uci-defaults
 	$(INSTALL_BIN) ./files/etc/uci-defaults/90-yunbridge $(1)/etc/uci-defaults/
 endef

@@ -1,0 +1,34 @@
+#!/bin/sh
+# Writes a sketch into the ATmega32U4: run-avrdude SKETCH.hex [avrdude options]
+
+HEX=$1
+shift
+
+if [ ! -x /usr/bin/avrdude ]; then
+	echo "The package avrdude is missing" >&2
+	exit 1
+fi
+
+# The chip is erased first. Without the bootloader USB uploads would stop working
+if ! grep -q '^:..7000' "$HEX"; then
+	echo "$HEX has no bootloader, use the file *.with_bootloader.hex" >&2
+	exit 1
+fi
+
+# Stop the bridge, the new sketch starts it again
+PID=$(pgrep -f "python3 -u bridge.py")
+[ -n "$PID" ] && kill -9 $PID
+bridge-stopped
+
+# An interrupted upload leaves the pins in use
+for PIN in 530 523 539 520; do
+	[ -e /sys/class/gpio/gpio$PIN ] && echo $PIN > /sys/class/gpio/unexport
+done
+
+# Connects the programming pins of the ATmega32U4
+OE=/sys/class/gpio/yun:oe:spi/value
+trap 'echo 0 > $OE' EXIT
+echo 1 > $OE
+
+avrdude -C +/etc/avrdude-yun.conf -c linuxgpio_yun -p m32u4 "$@" \
+	-U "flash:w:$HEX:i"

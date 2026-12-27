@@ -2,6 +2,11 @@
 
 The number before the `r` is the version of Arduino's bridge.
 
+## 1.6.1-r3 (2026-12-27)
+
+- Uploading sketches over the network with `run-avrdude`. It needs the package
+  in `openwrt/avrdude`.
+
 ## 1.6.1-r2 (2026-12-26)
 
 - The package sets the permissions of its files itself. Before, they depended on

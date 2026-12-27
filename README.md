@@ -53,9 +53,11 @@ sensor:
 
 - Arduino's web panel. OpenWrt has its own web interface.
 - The open Wi-Fi for the first setup.
-- Uploading sketches over the network. Use USB.
 
 Tested on one Yún over Ethernet and Wi-Fi.
+
+The bridge is not part of OpenWrt itself. There is no pull request for that at
+the moment, because probably not many Yúns are still running.
 
 ## Development
 
@@ -77,6 +79,9 @@ make defconfig
 make package/yunbridge/compile
 ```
 
+`openwrt/avrdude` is OpenWrt's package with a fix for the Yún. To build it, also
+add OpenWrt's feeds `base` and `packages` to `feeds.conf`.
+
 ## Credits
 
 The bridge was written by Arduino LLC and contributors. License: GPL 2.0 or
@@ -84,6 +89,6 @@ later.
 
 [arduino-yun-2026](https://github.com/cowboydaniel/arduino-yun-2026) by
 cowboydaniel is a complete firmware for the Yún with its own Python 3 port. I
-used it for comparison.
+used it for comparison. The fix for `avrdude` is also from there.
 
 The port was written with an AI (Claude Code) and tested on real hardware.

@@ -90,3 +90,28 @@ The first start takes about 30 seconds. After power on it takes about 100 second
 until Linux is ready.
 
 Repeat this step after every OpenWrt update.
+
+## 4. Upload over the network
+
+Optional. Linux can write the sketch into the ATmega32U4 with `avrdude`. The
+version in OpenWrt 25.12 does not work on the Yún. A version with a fix is in
+[openwrt/avrdude](../openwrt/avrdude). Build it yourself or download it from the
+[releases](https://github.com/Stephan84/YunBridge/releases), then install it:
+
+```sh
+scp -O avrdude-*.apk root@<address>:/tmp/avrdude.apk
+ssh root@<address> apk add --allow-untrusted /tmp/avrdude.apk
+```
+
+Upload a sketch:
+
+```sh
+arduino-cli compile -b arduino:avr:yun --output-dir build MySketch
+scp -O build/MySketch.ino.with_bootloader.hex root@<address>:/tmp/sketch.hex
+ssh root@<address> run-avrdude /tmp/sketch.hex
+```
+
+This erases the whole chip, also the EEPROM. If an upload was interrupted, just
+repeat it.
+
+This works on the command line only. The Arduino IDE uploads over USB.
